@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.DaCentSi/iot-device-mcp",
+  "description": "Debug industrial IoT devices from your AI agent: Modbus TCP read/write, built-in simulator, BLE scan.",
+  "repository": {
+    "url": "https://github.com/DaCentSi/iot-device-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "iot-device-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}
