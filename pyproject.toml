@@ -1,0 +1,26 @@
+[project]
+name = "iot-device-mcp"
+version = "0.1.0"
+description = "MCP server for debugging industrial IoT devices: Modbus TCP/RTU, built-in simulator, BLE scan"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "mcp>=1.0,<2.0",
+]
+
+[project.optional-dependencies]
+ble = ["bleak>=0.22"]
+
+[project.scripts]
+iot-device-mcp = "iot_device_mcp.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iot_device_mcp"]
