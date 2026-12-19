@@ -5,6 +5,14 @@ description = "MCP server for debugging industrial IoT devices: Modbus TCP/RTU, 
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
+keywords = ["mcp", "modbus", "iot", "ble", "industrial", "ai-agent"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Interface Engine/Protocol Translator",
+]
 dependencies = [
     "mcp>=1.0,<2.0",
 ]
@@ -14,6 +22,11 @@ ble = ["bleak>=0.22"]
 
 [project.scripts]
 iot-device-mcp = "iot_device_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/DaCentSi/iot-device-mcp"
+Repository = "https://github.com/DaCentSi/iot-device-mcp"
+Issues = "https://github.com/DaCentSi/iot-device-mcp/issues"
 
 [dependency-groups]
 dev = ["pytest>=8.0"]

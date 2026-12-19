@@ -1,5 +1,7 @@
 # iot-device-mcp
 
+<!-- mcp-name: io.github.DaCentSi/iot-device-mcp -->
+
 一个 MCP 服务器，让 Claude Code、Cursor 这类 AI 工具能直接调试工业设备：读 Modbus 寄存器、写线圈、解析协议帧、扫描蓝牙设备。
 
 以前调设备是人盯着串口助手改十六进制，现在可以把设备手册和 IP 给 Agent，让它自己读寄存器、对照手册判断状态。这个项目就是中间那层工具。
@@ -21,18 +23,12 @@ Modbus 编解码和 CRC 是手写的，没有依赖 pymodbus。TCP 客户端只�
 
 ## 快速开始
 
-需要 Python 3.11+ 和 [uv](https://docs.astral.sh/uv/)。
-
-```bash
-git clone https://github.com/DaCentSi/iot-device-mcp.git
-cd iot-device-mcp
-uv sync
-```
+需要 Python 3.11+ 和 [uv](https://docs.astral.sh/uv/)。不用克隆仓库，`uvx` 会从 PyPI 拉包直接跑。
 
 在 MCP 客户端里加上这个服务器。Claude Code：
 
 ```bash
-claude mcp add iot-device -- uv run --directory /path/to/iot-device-mcp iot-device-mcp serve
+claude mcp add iot-device -- uvx iot-device-mcp serve
 ```
 
 Cursor 或其他支持 MCP 的工具，配置 JSON：
@@ -41,11 +37,19 @@ Cursor 或其他支持 MCP 的工具，配置 JSON：
 {
   "mcpServers": {
     "iot-device": {
-      "command": "uv",
-      "args": ["run", "--directory", "/path/to/iot-device-mcp", "iot-device-mcp", "serve"]
+      "command": "uvx",
+      "args": ["iot-device-mcp", "serve"]
     }
   }
 }
+```
+
+想看源码或改代码，再克隆：
+
+```bash
+git clone https://github.com/DaCentSi/iot-device-mcp.git
+cd iot-device-mcp
+uv sync
 ```
 
 配好后在对话里直接说：
@@ -59,9 +63,8 @@ Cursor 或其他支持 MCP 的工具，配置 JSON：
 ## 单独用模拟器和 BLE 扫描
 
 ```bash
-uv run iot-device-mcp simulate --port 1502   # Modbus TCP 模拟器
-uv sync --extra ble                          # BLE 扫描需要先装 bleak
-uv run iot-device-mcp scan                   # 扫 5 秒
+uvx iot-device-mcp simulate --port 1502                  # Modbus TCP 模拟器
+uvx --from "iot-device-mcp[ble]" iot-device-mcp scan     # BLE 扫描，扫 5 秒
 ```
 
 ## 说明和限制
